@@ -105,6 +105,24 @@ author_profile: true
 
   <div class="project-card">
     <div class="project-card__header">
+      <div class="project-card__icon"><i class="fas fa-bolt"></i></div>
+      <div class="project-card__category">Energy Forecasting</div>
+    </div>
+    <h3 class="project-card__title">GB Electricity Demand Forecasting</h3>
+    <p class="project-card__desc">Day-ahead, half-hourly forecasts of Great Britain's electricity demand with 50/80/90% intervals, built only from data public at 08:30 UTC the day before (NESO, Elexon, Open-Meteo) and scored against NESO's own published forecast. Tested once on 29 unseen months: MAE 880 MW against NESO's 689 MW, with the 90% interval covering 88.5% of outcomes. LightGBM in a DVC pipeline with MLflow tracking, a Dockerized FastAPI service making live forecasts, and PSI drift and coverage monitoring.</p>
+    <div class="project-card__tags">
+      <span class="project-card__tag">Energy</span>
+      <span class="project-card__tag">LightGBM</span>
+      <span class="project-card__tag">Probabilistic</span>
+      <span class="project-card__tag">FastAPI</span>
+    </div>
+    <div class="project-card__links">
+      <a href="https://github.com/ansingh16/gb-demand-forecast" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card__header">
       <div class="project-card__icon"><i class="fas fa-bicycle"></i></div>
       <div class="project-card__category">MLOps</div>
     </div>
