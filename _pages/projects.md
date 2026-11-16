@@ -196,6 +196,24 @@ author_profile: true
 
   <div class="project-card">
     <div class="project-card__header">
+      <div class="project-card__icon"><i class="fas fa-chart-area"></i></div>
+      <div class="project-card__category">Bayesian Modelling</div>
+    </div>
+    <h3 class="project-card__title">Bayesian Cricket Wicket Model</h3>
+    <p class="project-card__desc">Hierarchical Bayesian model in PyMC for the chance of a wicket on each ball, built from 267,801 IPL balls (Cricsheet, 2008 to 2025) with partially pooled batter and bowler effects. Trained on 2008 to 2023 and tested on 2024 and 2025, it beats a cross-validated L2 logistic regression on log loss (0.19681 against 0.19701; 95% match-bootstrap interval for the difference -0.00037 to -0.00002), gains most for batters it has never seen, and its 80% intervals cover 86% of batters' wicket totals. Season, batting-role and experience terms were chosen by five-season expanding-window validation; time-varying player effects were tested and gave no gain.</p>
+    <div class="project-card__tags">
+      <span class="project-card__tag">PyMC</span>
+      <span class="project-card__tag">Hierarchical Models</span>
+      <span class="project-card__tag">Probabilistic Forecasting</span>
+      <span class="project-card__tag">pytest / CI</span>
+    </div>
+    <div class="project-card__links">
+      <a href="https://github.com/ansingh16/Cricket_BA" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card__header">
       <div class="project-card__icon"><i class="fas fa-brain"></i></div>
       <div class="project-card__category">Deep Learning</div>
     </div>
