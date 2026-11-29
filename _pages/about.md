@@ -64,7 +64,7 @@ featured_projects:
     icon: "fas fa-robot"
     github: "https://github.com/ansingh16/UK_visa_RAG"
   - title: "M25 Congestion Forecasting with LSTM"
-    description: "PyTorch LSTM forecasting motorway congestion from real Transport for London sensor data, reading a 4-hour window of 15-minute volume and speed readings to predict the next interval. Congestion is the minority class, rising from 5.5% of training intervals to 25.6% in the chronologically held-out period. Benchmarked against majority-class, rush-hour and speed-threshold baselines: 0.977 recall, 0.765 F1, PR-AUC 0.893 against a no-skill 0.256."
+    description: "PyTorch LSTM forecasting motorway congestion from real National Highways WebTRIS sensor data, reading a 4-hour window of 15-minute volume and speed readings to predict the next interval. Congestion is the minority class, rising from 5.5% of training intervals to 25.6% in the chronologically held-out period. Benchmarked against majority-class, rush-hour and speed-threshold baselines: 0.977 recall, 0.765 F1, PR-AUC 0.893 against a no-skill 0.256."
     tags: ["PyTorch", "LSTM", "Time Series", "API"]
     icon: "fas fa-traffic-light"
     github: "https://github.com/ansingh16/tfl-congestion-lstm"
@@ -79,6 +79,6 @@ redirect_from:
   - /about.html
 ---
 
-I'm a data scientist and astrophysicist with a PhD in Physics and 10+ years working with terabyte-scale simulation data, statistical modeling, and HPC. I was a Research Fellow at the **University of Nottingham** until September 2026 and continue to collaborate with the group on galaxy evolution research. Recent projects include an end-to-end MLOps pipeline with drift monitoring, deep learning for galaxy morphology, a dual-model classifier for 104K UK road accidents, an LSTM congestion forecaster on TfL sensor data, RAG chatbots, and quantitative finance tools.
+I'm a data scientist and astrophysicist with a PhD in Physics and 10+ years working with terabyte-scale simulation data, statistical modeling, and HPC. I was a Research Fellow at the **University of Nottingham** until September 2026 and continue to collaborate with the group on galaxy evolution research. Recent projects include an end-to-end MLOps pipeline with drift monitoring, deep learning for galaxy morphology, a dual-model classifier for 104K UK road accidents, an LSTM congestion forecaster on National Highways WebTRIS sensor data, RAG chatbots, and quantitative finance tools.
 
 I'm an ISO/IEC 42001 certified practitioner (AI Management Systems) and AI+ Foundation certified, with additional applied data science credentials from WorldQuant University. 13 peer-reviewed publications (7 as first author), 174 citations, h-index 6.
