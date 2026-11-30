@@ -64,7 +64,7 @@ featured_projects:
     icon: "fas fa-robot"
     github: "https://github.com/ansingh16/UK_visa_RAG"
   - title: "M25 Congestion Forecasting with LSTM"
-    description: "PyTorch LSTM forecasting motorway congestion from real National Highways WebTRIS sensor data, reading a 4-hour window of 15-minute volume and speed readings to predict the next interval. Congestion is the minority class, rising from 5.4% of training intervals to 23.7% in the chronologically held-out period. Scored on measured speeds only, against majority-class, rush-hour and speed-threshold baselines: 0.972 recall, 0.791 F1, PR-AUC 0.902 against a no-skill 0.237."
+    description: "PyTorch LSTM forecasting motorway congestion from real National Highways WebTRIS sensor data, reading a 4-hour window of 15-minute volume and speed readings to predict the next interval. Congestion is the minority class, rising from 5.4% of training intervals to 23.7% in the chronologically held-out period. Scored on measured speeds only, against majority-class, rush-hour and speed-threshold baselines: 0.935 recall at 0.781 precision, 0.851 F1, PR-AUC 0.906 against a no-skill 0.237."
     tags: ["PyTorch", "LSTM", "Time Series", "API"]
     icon: "fas fa-traffic-light"
     github: "https://github.com/ansingh16/tfl-congestion-lstm"

@@ -16,6 +16,8 @@ This post walks through the LSTM, the three baselines I measured it against, and
 
 **Update, 29 November 2026.** Two corrections. The sensor data comes from National Highways' WebTRIS API, not Transport for London as I first wrote. And the original pipeline filled sensor gaps of any length by interpolation: the test period contains a 12-day outage, so about 1,150 test labels, 7% of the set, were a straight line drawn between its edges, and 45% of those were scored as congested. Gaps of up to an hour are now filled as inputs, longer ones are left out, and no window is scored on an interpolated interval. Every figure below has been rerun on measured labels only; the original figures (recall 0.977, F1 0.765, PR-AUC 0.893) are superseded.
 
+**Update, 30 November 2026.** The class imbalance was being corrected twice: a weighted sampler drew congested windows about 18 times as often as their 5.4% training share, and the loss then weighted each one about 18 times as heavily again. The model called 34.6% of test windows congested against a true 23.7%. The weights now sit in the loss alone, and the config refuses to switch on both. Recall falls from 0.972 to 0.935, precision rises from 0.666 to 0.781, F1 from 0.791 to 0.851, and PR-AUC barely moves (0.902 to 0.906), so the fix moved where the 0.5 cut-off falls rather than how well the model ranks. The figures below are the new ones.
+
 ## The task
 
 National Highways publishes sensor data for motorway checkpoints through its WebTRIS API. Each one reports traffic volume and average speed every 15 minutes. I trained a PyTorch LSTM that reads a 4-hour window of recent history (16 intervals) and predicts whether the **next** interval will be congested, where congested means average speed below 30 mph.
@@ -44,18 +46,19 @@ The split is still right. The shift is a property of the road rather than a mist
 
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
-| **LSTM (one-step forecast)** | 0.878 | 0.666 | **0.972** | **0.791** |
+| **LSTM (one-step forecast)** | 0.922 | 0.781 | **0.935** | **0.851** |
+| LSTM, cut-off 0.85 tuned on validation | 0.933 | 0.840 | 0.887 | 0.863 |
 | Majority class | 0.763 | 0.000 | 0.000 | 0.000 |
 | Rush-hour rule | 0.769 | 0.517 | 0.385 | 0.441 |
 | Speed threshold* | 0.985 | 1.000 | 0.937 | 0.967 |
 
-The LSTM's average precision (PR-AUC) is **0.902**, against a no-skill baseline of 0.237.
+The LSTM's average precision (PR-AUC) is **0.906**, against a no-skill baseline of 0.237. The first LSTM row uses a 0.5 cut-off on P(congested); the second uses the cut-off that maximises F1 on the validation set, applied unchanged to test.
 
 ## Three baselines, and what each one is for
 
 Each baseline here answers a different question about the LSTM, which is why there are three of them rather than one.
 
-**Majority class** predicts "not congested" every time. It scores 0.763 accuracy and 0.000 on precision, recall and F1. That single row is the imbalance argument: a model can be 76% accurate here while detecting no congestion at all. It also sets the floor every other accuracy number has to be read against, which makes the LSTM's 0.878 a more modest win than it looks in isolation --- and, as above, it is the row that tells you what the test prevalence actually is.
+**Majority class** predicts "not congested" every time. It scores 0.763 accuracy and 0.000 on precision, recall and F1. That single row is the imbalance argument: a model can be 76% accurate here while detecting no congestion at all. It also sets the floor every other accuracy number has to be read against, which makes the LSTM's 0.922 a more modest win than it looks in isolation --- and, as above, it is the row that tells you what the test prevalence actually is.
 
 **Rush-hour rule** predicts congestion during fixed peak hours, and tests whether the LSTM has learned anything the clock does not already tell you. At 0.441 F1 the time of day clearly carries real signal, but a fixed schedule still catches only 38.5% of congestion --- traffic does not keep to the timetable.
 
@@ -75,22 +78,22 @@ It is worth noticing how ordinary the cheat looks. It is not a bug, and nothing 
 
 ## Reading the LSTM's numbers honestly
 
-The LSTM catches 97.2% of congested intervals at 66.6% precision. Roughly a third of its congestion alerts are false alarms.
+The LSTM catches 93.5% of congested intervals at 78.1% precision. Roughly one congestion alert in five is a false alarm.
 
-For this application I think that is a defensible trade. A missed jam means drivers routed into congestion they could have avoided; a false alarm means a slightly conservative route suggestion. The costs are not symmetric, so the operating point should not be either. That is a decision I made about the threshold, though, rather than something the model earned. The number that says the model genuinely ranks congestion well is the PR-AUC of 0.902 against a no-skill 0.237, because it does not depend on where I put the threshold.
+For this application I think that is a defensible trade. A missed jam means drivers routed into congestion they could have avoided; a false alarm means a slightly conservative route suggestion. The costs are not symmetric, so the operating point should not be either. That is a decision I made about the threshold, though, rather than something the model earned. Tuning the cut-off on the validation set moves it to 0.85, trading recall (0.887) for precision (0.840). The number that says the model genuinely ranks congestion well is the PR-AUC of 0.906 against a no-skill 0.237, because it does not depend on where I put the threshold.
 
-The per-hour breakdown is less flattering. Accuracy dips in the evening peak, 18:00 to 20:00, but recall stays near 1.0 there, so those errors are false alarms rather than missed jams. Recall falls instead as the peak clears, to between 0.75 and 0.80 from 20:00 to 22:00, when the model calls the end of a jam too early. That belongs in the results rather than in a footnote.
+The per-hour breakdown is less flattering. Accuracy is lowest in the evening peak (0.82 at 18:00, 0.77 at 19:00), but recall stays near 1.0 there, so those errors are false alarms rather than missed jams. Missed congestion clusters at the start of the morning peak instead: at 07:00 recall is 0.70, with 63 of the 234 missed test windows in that one hour, as the model calls the onset of a jam late. That belongs in the results rather than in a footnote.
 
 ## A note on what this project is not
 
 This repo used to be described as reinforcement learning for traffic signal control, and it never was. There is no agent, no reward function, no policy and no environment --- it is a supervised LSTM doing binary classification on a forecasting task. I have since renamed the repository from `RL_signal_control` to `tfl-congestion-lstm` and fixed the description everywhere it appeared.
 
-Worth saying plainly rather than letting the old label sit there: 0.972 recall on a minority class under a real distribution shift, measured against three named baselines including one built to catch my own labelling errors, is a better thing to have built than a vague gesture at RL would have been.
+Worth saying plainly rather than letting the old label sit there: 0.935 recall on a minority class under a real distribution shift, measured against three named baselines including one built to catch my own labelling errors, is a better thing to have built than a vague gesture at RL would have been.
 
 ## Where this leaves it
 
-The headline is 0.972 recall at 0.666 precision, and the honest reading of that is a model that will not miss much and will cry wolf about a third of the time it fires.
+The headline is 0.935 recall at 0.781 precision, and the honest reading of that is a model that will not miss much and will cry wolf about one time in five that it fires.
 
-What I would take to the next project is mostly about the baselines. Picking ones that could actually beat me is what made the LSTM's numbers mean anything: the majority-class row is the only reason 0.878 accuracy is interpretable at all, and the speed-threshold row is what confirmed the labels were doing what I intended. A baseline you are guaranteed to beat is decoration.
+What I would take to the next project is mostly about the baselines. Picking ones that could actually beat me is what made the LSTM's numbers mean anything: the majority-class row is the only reason 0.922 accuracy is interpretable at all, and the speed-threshold row is what confirmed the labels were doing what I intended. A baseline you are guaranteed to beat is decoration.
 
 The other habit worth keeping is checking *when* a model knew something rather than just what it knew. The speed rule has no bug in it and reads perfectly sensibly; it is wrong only in its timing. On a tabular problem I would be hunting for a leaky column, as I was with [the road accident severity data](/posts/2026/05/class-imbalance-uk-road-safety/), where a recoded severity field was sitting in the features. On time series the same mistake hides in the clock instead.
