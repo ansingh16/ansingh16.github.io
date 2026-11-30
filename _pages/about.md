@@ -54,8 +54,8 @@ skills_astro:
   - AGN
 featured_projects:
   - title: "UK Accident Severity Classification"
-    description: "Dual-strategy ML system on 151K UK road accidents: emergency response model achieving 92.4% severe recall and traffic management model with 81% macro recall using SMOTE+Tomek and ADASYN."
-    tags: ["LightGBM", "Scikit-learn", "SMOTE"]
+    description: "Two class-weighted LightGBM classifiers on 104K DfT STATS19 collisions. Tree size tuned by 5-fold cross-validation; the severe-optimized model catches 74% of severe collisions (0.579 macro recall) with severe cases only 1.4% of the data."
+    tags: ["LightGBM", "Cross-Validation", "Imbalanced Classification"]
     icon: "fas fa-car-crash"
     github: "https://github.com/ansingh16/UK_road_safety_modelling"
   - title: "UK Visa RAG Chatbot"

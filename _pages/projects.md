@@ -163,11 +163,12 @@ author_profile: true
       <div class="project-card__category">Classification</div>
     </div>
     <h3 class="project-card__title">UK Accident Severity Classification</h3>
-    <p class="project-card__desc">Dual-strategy LightGBM classifiers on 104K DfT STATS19 collisions merged with 190K vehicle records (42 features). Severe-optimized model (0.527 macro recall, 66.8% accuracy) with threshold tuning for adjustable recall-accuracy tradeoff. Results benchmarked against published studies on the same dataset.</p>
+    <p class="project-card__desc">Dual-strategy LightGBM classifiers on 104K DfT STATS19 collisions merged with 190K vehicle records (42 features). Tree size and count tuned by 5-fold cross-validation; the severe-optimized model catches 74% of severe collisions (0.579 macro recall, up from 0.527 for the hand-set model), with threshold tuning for an adjustable recall-accuracy tradeoff. Results benchmarked against published studies on the same dataset.</p>
     <div class="project-card__tags">
       <span class="project-card__tag">LightGBM</span>
       <span class="project-card__tag">Feature Engineering</span>
       <span class="project-card__tag">Imbalanced Classification</span>
+      <span class="project-card__tag">Cross-Validation</span>
       <span class="project-card__tag">Streamlit</span>
     </div>
     <div class="project-card__links">

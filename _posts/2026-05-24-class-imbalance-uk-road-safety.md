@@ -11,6 +11,8 @@ tags:
 
 When 76% of your labels belong to a single class and the rarest class sits at 1.4%, standard classifiers will happily predict the majority class every time and report impressive accuracy. This post walks through what I learned building a severity classifier on 104,258 UK road collisions from the Department for Transport's 2023 STATS19 data, and why the numbers that looked great at first turned out to be completely wrong.
 
+**Update, 30 November 2026.** The tree settings below were first set by hand (63 leaves, depth 8, 500 trees). I have since searched tree size and tree count with 5-fold cross-validation on the training set, scored on macro recall, keeping the smallest setting within one standard error of the best. The hand-set model was the worst of the 20 settings tried. Both models now use 7 leaves at depth 3 (300 trees for the severe-optimized model, 200 for the balanced one), and the results tables below are rerun on the same test set. The threshold sweep is still from the original model.
+
 The project code and a live Streamlit dashboard are on [GitHub](https://github.com/ansingh16/UK_road_safety_modelling) and at [uk-road-safety-modelling.streamlit.app](https://uk-road-safety-modelling.streamlit.app/).
 
 ## The dataset
@@ -77,11 +79,11 @@ LightGBM with the `class_weight` parameter turned out to be simpler and better. 
 - **Severe-optimized model**: `class_weight={1: 50, 2: 3, 3: 1}` — heavy upweighting of the fatal/severe class
 - **Balanced model**: `class_weight='balanced'` — inverse frequency weighting
 
-Both use 500 trees, max depth 8, learning rate 0.03, and 63 leaves. Training takes under a minute.
+Both originally used 500 trees, max depth 8, learning rate 0.03, and 63 leaves. After cross-validated tuning (see the update above) they use 7 leaves at depth 3, with 300 and 200 trees. Training takes under a minute.
 
 ## Threshold optimization
 
-The default decision threshold (argmax of predicted probabilities) is conservative. For the severe-optimized model, sweeping the probability threshold for class 1 trades accuracy for recall:
+The default decision threshold (argmax of predicted probabilities) is conservative. For the severe-optimized model, sweeping the probability threshold for class 1 trades accuracy for recall (original hand-set model):
 
 | Threshold | Severe Recall | Macro Recall | Accuracy |
 |-----------|--------------|--------------|----------|
@@ -96,7 +98,7 @@ This is the most useful output of the project. Instead of a single accuracy numb
 
 I looked for peer-reviewed studies on the same DfT STATS19 dataset to see if anyone had done significantly better.
 
-[Le (2026)](https://doi.org/10.1371/journal.pone.0347873) in PLOS ONE used LightGBM with SMOTE on 503K STATS19 records (2020--2024) for 2-class KSI prediction. At an optimized threshold, KSI recall reached 0.605 with ROC-AUC of 0.664. Our 3-class macro recall of 0.527 is broadly consistent given the harder multiclass setting.
+[Le (2026)](https://doi.org/10.1371/journal.pone.0347873) in PLOS ONE used LightGBM with SMOTE on 503K STATS19 records (2020--2024) for 2-class KSI prediction. At an optimized threshold, KSI recall reached 0.605 with ROC-AUC of 0.664. Our 3-class macro recall of 0.579 is broadly consistent given the harder multiclass setting.
 
 [Lagias et al. (2022)](https://doi.org/10.1007/978-3-031-08223-8_34) at Springer EANN explicitly framed STATS19 severity prediction as an imbalanced-classification benchmark, noting ~50% missing data and extreme class skew. Their ANN and RL baselines produced modest results.
 
@@ -108,9 +110,11 @@ No published study achieves strong 3-class severity prediction from pre-crash fe
 
 | Model | Severe Recall | Macro Recall | Accuracy |
 |-------|--------------|--------------|----------|
-| Severe-optimized (LightGBM) | 0.342 | **0.527** | 0.668 |
-| Balanced (LightGBM) | 0.316 | 0.520 | 0.647 |
+| Severe-optimized (LightGBM) | 0.740 | **0.579** | 0.586 |
+| Balanced (LightGBM) | 0.743 | 0.578 | 0.548 |
 | Baseline (always Slight) | 0.000 | 0.333 | 0.761 |
+
+Before tuning, the severe-optimized model scored 0.342 severe recall, 0.527 macro recall and 0.668 accuracy. With only about 1,200 severe cases in training, the large trees fitted them closely and then rarely predicted "severe" on new collisions. Most of the gain is the tuned model calling severe more often: severe precision falls from 0.084 to 0.050, about one flagged collision in 20 against a base rate of one in 69, and severe average precision, which ignores the decision cut, improves only modestly (0.078 to 0.093).
 
 These numbers are honest. They reflect a genuinely hard classification problem where scene-level features have limited predictive power for crash severity. The value is not in the accuracy number but in making the tradeoff explicit and adjustable.
 
