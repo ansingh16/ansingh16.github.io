@@ -109,7 +109,7 @@ author_profile: true
       <div class="project-card__category">Energy Forecasting</div>
     </div>
     <h3 class="project-card__title">GB Electricity Demand Forecasting</h3>
-    <p class="project-card__desc">Day-ahead, half-hourly forecasts of Great Britain's electricity demand with 50/80/90% intervals, built only from data public at 08:30 UTC the day before (NESO, Elexon, Open-Meteo) and scored against NESO's own published forecast. Tested once on 29 unseen months: MAE 880 MW against NESO's 689 MW, with the 90% interval covering 88.5% of outcomes. LightGBM in a DVC pipeline with MLflow tracking, a Dockerized FastAPI service making live forecasts, and PSI drift and coverage monitoring.</p>
+    <p class="project-card__desc">Day-ahead, half-hourly forecasts of Great Britain's electricity demand with 50/80/90% intervals, built only from data public at 08:30 UTC the day before (NESO, Elexon, Open-Meteo) and scored against NESO's own published forecast. Tested once on 30 unseen months: MAE 880 MW against NESO's 689 MW, with the 90% interval covering 88.5% of outcomes. LightGBM in a DVC pipeline with MLflow tracking, a Dockerized FastAPI service making live forecasts, and PSI drift and coverage monitoring.</p>
     <div class="project-card__tags">
       <span class="project-card__tag">Energy</span>
       <span class="project-card__tag">LightGBM</span>
@@ -118,6 +118,26 @@ author_profile: true
     </div>
     <div class="project-card__links">
       <a href="https://github.com/ansingh16/gb-demand-forecast" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+      <a href="/posts/2026/12/gb-demand-forecast/" class="project-card__link"><i class="fas fa-pen"></i> Blog</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card__header">
+      <div class="project-card__icon"><i class="fas fa-wind"></i></div>
+      <div class="project-card__category">Energy / Bayesian</div>
+    </div>
+    <h3 class="project-card__title">Wind Turbine Health and Bayesian Power Curve</h3>
+    <p class="project-card__desc">Condition monitoring and a hierarchical Bayesian power curve for the six Kelmarsh wind turbines, from 10-minute SCADA data and event logs (2016 to 2024). LightGBM normal-behaviour models with fleet-relative EWMA alerts, scored against random-time alerts: hot-temperature alerts precede a component stop about twice as often as chance (9% against 5%). A monotone-spline power curve in NumPyro with zero-sum turbine shifts beats logistic and Richards curves by 2,240 elpd and, on an unseen year, matches the IEC binned curve built from 65 times more data (MAE 44.3 against 44.8 kW) with calibrated 90% intervals. Apparent output changes of up to 7% turned out to be anemometer drift and a 50-degree wind-direction offset.</p>
+    <div class="project-card__tags">
+      <span class="project-card__tag">Energy</span>
+      <span class="project-card__tag">NumPyro</span>
+      <span class="project-card__tag">LightGBM</span>
+      <span class="project-card__tag">pytest / CI</span>
+    </div>
+    <div class="project-card__links">
+      <a href="https://github.com/ansingh16/wind-turbine-health" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+      <a href="/posts/2026/12/wind-turbine-health/" class="project-card__link"><i class="fas fa-pen"></i> Blog</a>
     </div>
   </div>
 
@@ -136,6 +156,7 @@ author_profile: true
     </div>
     <div class="project-card__links">
       <a href="https://github.com/ansingh16/seoul-bike-mlops" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+      <a href="/posts/2026/09/seoul-bike-mlops/" class="project-card__link"><i class="fas fa-pen"></i> Blog</a>
     </div>
   </div>
 
@@ -154,6 +175,7 @@ author_profile: true
     </div>
     <div class="project-card__links">
       <a href="https://github.com/ansingh16/galaxy_morphology_cnn" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+      <a href="/posts/2026/07/galaxy-morphology-transfer-learning/" class="project-card__link"><i class="fas fa-pen"></i> Blog</a>
     </div>
   </div>
 
@@ -173,6 +195,7 @@ author_profile: true
     </div>
     <div class="project-card__links">
       <a href="https://github.com/ansingh16/UK_road_safety_modelling" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+      <a href="/posts/2026/05/class-imbalance-uk-road-safety/" class="project-card__link"><i class="fas fa-pen"></i> Blog</a>
       <a href="https://uk-road-safety-modelling.streamlit.app/" class="project-card__link"><i class="fas fa-external-link-alt"></i> Live App</a>
     </div>
   </div>
@@ -192,6 +215,7 @@ author_profile: true
     </div>
     <div class="project-card__links">
       <a href="https://github.com/ansingh16/tfl-congestion-lstm" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+      <a href="/posts/2026/07/tfl-congestion-lstm/" class="project-card__link"><i class="fas fa-pen"></i> Blog</a>
     </div>
   </div>
 
@@ -210,6 +234,7 @@ author_profile: true
     </div>
     <div class="project-card__links">
       <a href="https://github.com/ansingh16/Cricket_BA" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+      <a href="/posts/2026/12/bayesian-cricket-wickets/" class="project-card__link"><i class="fas fa-pen"></i> Blog</a>
     </div>
   </div>
 
