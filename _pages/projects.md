@@ -128,11 +128,12 @@ author_profile: true
       <div class="project-card__category">Energy / Bayesian</div>
     </div>
     <h3 class="project-card__title">Wind Turbine Health and Bayesian Power Curve</h3>
-    <p class="project-card__desc">Condition monitoring and a hierarchical Bayesian power curve for the six Kelmarsh wind turbines, from 10-minute SCADA data and event logs (2016 to 2024). LightGBM normal-behaviour models with fleet-relative EWMA alerts, scored against random-time alerts: hot-temperature alerts precede a component stop about twice as often as chance (9% against 5%). A monotone-spline power curve in NumPyro with zero-sum turbine shifts beats logistic and Richards curves by 2,240 elpd and, on an unseen year, matches the IEC binned curve built from 65 times more data (MAE 44.3 against 44.8 kW) with calibrated 90% intervals. Apparent output changes of up to 7% turned out to be anemometer drift and a 50-degree wind-direction offset.</p>
+    <p class="project-card__desc">Condition monitoring and a hierarchical Bayesian power curve for the six Kelmarsh wind turbines, from 10-minute SCADA data and event logs (2016 to 2024). LightGBM normal-behaviour models with fleet-relative EWMA alerts, scored against random-time alerts: hot-temperature alerts precede a component stop about twice as often as chance (9% against 5%). A monotone-spline power curve in NumPyro with zero-sum turbine shifts beats logistic and Richards curves by 2,240 elpd and, on an unseen year, matches the IEC binned curve built from 65 times more data (MAE 44.3 against 44.8 kW) with calibrated 90% intervals. Apparent output changes of up to 7% turned out to be anemometer drift and a 50-degree wind-direction offset. All 323 raw signals sit in a DuckDB Parquet lake (41.5 GB of CSV in 2.4 GB), with the cleaned tables rebuilt in SQL and checked row for row against the pandas pipeline.</p>
     <div class="project-card__tags">
       <span class="project-card__tag">Energy</span>
       <span class="project-card__tag">NumPyro</span>
       <span class="project-card__tag">LightGBM</span>
+      <span class="project-card__tag">DuckDB</span>
       <span class="project-card__tag">pytest / CI</span>
     </div>
     <div class="project-card__links">

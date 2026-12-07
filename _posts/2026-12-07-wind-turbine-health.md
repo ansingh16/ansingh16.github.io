@@ -10,6 +10,7 @@ tags:
   - numpyro
   - lightgbm
   - time-series
+  - duckdb
 ---
 
 By 2024, turbine 4 at Kelmarsh wind farm was producing 5% more power at a given wind speed than it had in 2018. Turbines do not get better with age, so something else had changed. It was the anemometer on top of the nacelle. Once I predicted turbine 4's output from the wind measured by its five neighbours instead, the gain shrank to within ±1%.
@@ -26,6 +27,14 @@ Two problems showed up before any modelling:
 - **A 323.7 °C value appears on several temperature sensors.** A gearbox does not run at that temperature and survive. No gear oil reading falls between 70 and 90 °C, so anything above 150 °C is a logger fault and is set to missing. That removed 6,526 readings.
 
 The third problem was subtler. Power curves are fitted to normal operation, so curtailed periods have to come out, and the obvious flag is the power setpoint: if it is below rated power, the turbine is being held back. A first rule built on that removed 27% of rows. Below rated wind, though, the setpoint simply tracks the wind that is available. The fix counts a row as curtailed only when power actually reaches a reduced setpoint, and curtailment falls to 0.6% of rows.
+
+## Keeping every signal
+
+Each yearly export has around 300 signals per turbine, and the pipeline above kept 32 of them. Going back for any other one meant reading 41.5 GB of CSV again. So I later added a small data lake with DuckDB. Every row and every signal goes into Parquet files partitioned by turbine and year: 2.4 GB in all, rebuilt from the zips in about 4 minutes on a laptop. The cleaned tables are then rebuilt from those files in SQL.
+
+The SQL version has to agree with the pandas one, so I compared them value by value. The 2.8 million rows match exactly. Of 81 million values, 0.02% differ by one step of float32 precision, and in the case I traced back to the export, DuckDB's value was the correctly rounded one.
+
+The first use was a question the original pipeline could not answer: do the three blades pitch together? Only blade A's angle had been kept. With all three, the 99th percentile of the gap between blades is 0.03 to 0.06 degrees from 2017 to 2022 on every turbine. Turbine 5 rises to 0.12 degrees by 2024. That is worth checking against the event logs, though a tenth of a degree is not a fault on its own.
 
 ## Monitoring: normal behaviour, relative to the fleet
 
