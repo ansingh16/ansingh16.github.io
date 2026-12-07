@@ -7,6 +7,7 @@ tags:
   - class-imbalance
   - lightgbm
   - feature-engineering
+og_image: og/og-class-imbalance-uk-road-safety.png
 ---
 
 When 76% of your labels belong to a single class and the rarest class sits at 1.4%, standard classifiers will happily predict the majority class every time and report impressive accuracy. This post walks through what I learned building a severity classifier on 104,258 UK road collisions from the Department for Transport's 2023 STATS19 data, and why the numbers that looked great at first turned out to be completely wrong.

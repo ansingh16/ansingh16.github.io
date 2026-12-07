@@ -7,6 +7,7 @@ tags:
   - data-science
   - pandas
   - visualization
+og_image: og/og-eda-uk-road-accidents.png
 ---
 
 Before building any model, you need to understand the data well enough to make defensible modeling decisions. This post walks through how I approached exploratory data analysis on the UK Department for Transport's 2023 road accident dataset --- 104,258 collisions and 189,815 vehicle records. The EDA directly shaped the dual-model strategy I describe in my [class imbalance post](/posts/2026/05/class-imbalance-uk-road-safety/).

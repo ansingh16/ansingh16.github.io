@@ -8,6 +8,7 @@ tags:
   - model-registry
   - dvc
   - lightgbm
+og_image: og/og-gated-model-registry-seoul-bike.png
 ---
 
 There is a failure mode that most deployment tutorials skip past: you retrain, the new model is worse than the one you already have, and it replaces it anyway. Nothing errors. Nothing looks wrong in the logs. The predictions just get worse, and you find out later than you would like.

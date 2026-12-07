@@ -8,6 +8,7 @@ tags:
   - transfer-learning
   - computer-vision
   - class-imbalance
+og_image: og/og-galaxy-morphology-transfer-learning.png
 ---
 
 For image classification on a small dataset, the standard advice is to take a network pre-trained on ImageNet, freeze the backbone, and train a new classifier head. It is fast and needs almost no compute. On Galaxy10 it came last --- behind full fine-tuning, which I expected, and also behind a 0.31M-parameter CNN I trained from scratch, which I did not.

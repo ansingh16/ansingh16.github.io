@@ -8,6 +8,7 @@ tags:
   - time-series
   - pytorch
   - class-imbalance
+og_image: og/og-tfl-congestion-lstm.png
 ---
 
 One of the baselines I built for this project scores 0.985 accuracy and 0.967 F1, which comfortably beats my LSTM. It is also useless as a forecaster, and the reason it is useless is the most useful thing I got out of the project.

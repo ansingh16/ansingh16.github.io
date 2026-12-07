@@ -6,6 +6,7 @@ tags:
   - sql
   - pandas
   - databases
+og_image: og/og-sql-pandas.png
 ---
 
 Most data work involves going back and forth between SQL databases and Python. You write a query to pull what you need, load it into a DataFrame, do your analysis, maybe write results back. Pandas has built-in support for this workflow, and once you set it up, you rarely need to leave Python to interact with your database.

@@ -8,6 +8,7 @@ tags:
   - graphs
   - nlp
   - mcp
+og_image: og/og-latex-for-llm.png
 ---
 
 If you have ever pasted an entire research paper into ChatGPT or Claude and watched your token budget evaporate, you know the problem. A typical 10-page paper burns 8,000-12,000 tokens, yet the model only needs a few hundred to answer most questions about it. I built **LatexForLLM** to fix this. It parses LaTeX documents into a typed graph and retrieves only the sections, equations, and figures that matter. On benchmark tasks against a realistic 200-line paper, graph-based retrieval cuts word count by **~54% on average** (up to ~80% for focused queries) compared to pasting the full document.

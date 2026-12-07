@@ -9,6 +9,7 @@ tags:
   - feature-engineering
   - docker
   - drift-monitoring
+og_image: og/og-seoul-bike-mlops.png
 ---
 
 I spent an afternoon on a hyperparameter sweep for this model and it made things slightly worse. I added some weather and calendar interactions, and those hurt too. The thing that actually took the model from mediocre to good was a single plot of where it went wrong, and four features that followed from it. The model itself never changed.
