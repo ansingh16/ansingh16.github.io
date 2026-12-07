@@ -2,6 +2,7 @@
 title: 'A Bayesian Model That Barely Wins: Hierarchical Wicket Rates in the IPL'
 date: 2026-12-07
 permalink: /posts/2026/12/bayesian-cricket-wickets/
+og_image: og/og-bayesian-cricket-wickets.png
 tags:
   - bayesian
   - pymc

@@ -2,6 +2,7 @@
 title: 'Six Wind Turbines, Five Years, and the Anemometer That Moved'
 date: 2026-12-07
 permalink: /posts/2026/12/wind-turbine-health/
+og_image: og/og-wind-turbine-health.png
 tags:
   - energy
   - condition-monitoring

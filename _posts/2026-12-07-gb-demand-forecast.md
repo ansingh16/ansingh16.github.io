@@ -2,6 +2,7 @@
 title: 'Forecasting GB Electricity Demand Against the Grid Operator, and Losing Honestly'
 date: 2026-12-07
 permalink: /posts/2026/12/gb-demand-forecast/
+og_image: og/og-gb-demand-forecast.png
 tags:
   - energy
   - forecasting
