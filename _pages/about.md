@@ -59,8 +59,8 @@ featured_projects:
     icon: "fas fa-car-crash"
     github: "https://github.com/ansingh16/UK_road_safety_modelling"
   - title: "UK Visa RAG Chatbot"
-    description: "RAG chatbot using FAISS/ChromaDB vector stores and sentence-transformers to answer UK immigration questions from GOV.UK data."
-    tags: ["RAG", "FAISS", "Streamlit", "NLP"]
+    description: "RAG chatbot answering UK immigration questions from all 105 sections of the GOV.UK Immigration Rules, combining BM25 and sentence-transformer retrieval with a local Ollama model and source links."
+    tags: ["RAG", "Haystack", "Ollama", "Gradio"]
     icon: "fas fa-robot"
     github: "https://github.com/ansingh16/UK_visa_RAG"
   - title: "M25 Congestion Forecasting with LSTM"

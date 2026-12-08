@@ -15,12 +15,13 @@ author_profile: true
       <div class="project-card__category">RAG / NLP</div>
     </div>
     <h3 class="project-card__title">UK Visa RAG Chatbot</h3>
-    <p class="project-card__desc">RAG chatbot that ingests UK Immigration Rules via GOV.UK API, embeds them with sentence-transformers (all-MiniLM-L6-v2), stores in FAISS/ChromaDB, and generates answers with source attribution through a Streamlit chat interface.</p>
+    <p class="project-card__desc">Question-answering assistant over all 105 sections of the UK Immigration Rules, pulled from the GOV.UK Content API, cleaned and chunked for retrieval. Combines BM25 keyword search with sentence-transformer embeddings (all-MiniLM-L6-v2) in Haystack, so both exact legal terms and paraphrased questions find the right rule, with a FAISS version in LangChain. Answers come from a local Ollama model, each linked to its GOV.UK source, through a Gradio chat interface with no external API calls.</p>
     <div class="project-card__tags">
       <span class="project-card__tag">RAG</span>
-      <span class="project-card__tag">FAISS</span>
-      <span class="project-card__tag">ChromaDB</span>
-      <span class="project-card__tag">Streamlit</span>
+      <span class="project-card__tag">BM25</span>
+      <span class="project-card__tag">Haystack</span>
+      <span class="project-card__tag">Ollama</span>
+      <span class="project-card__tag">Gradio</span>
     </div>
     <div class="project-card__links">
       <a href="https://github.com/ansingh16/UK_visa_RAG" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
