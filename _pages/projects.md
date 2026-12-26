@@ -125,6 +125,25 @@ author_profile: true
 
   <div class="project-card">
     <div class="project-card__header">
+      <div class="project-card__icon"><i class="fas fa-battery-half"></i></div>
+      <div class="project-card__category">Energy / Optimisation</div>
+    </div>
+    <h3 class="project-card__title">Battery Dispatch from Wind, Solar and Price Forecasts</h3>
+    <p class="project-card__desc">Day-ahead LightGBM forecasts of GB wind, solar and power prices (APX index), used to schedule a 1 MW / 2 MWh battery with a mixed-integer programme. Forecasts were made to an 08:30 UTC cut-off the day before, and every choice was frozen in writing before one run on a held-out year. The schedule captured 62.6% of the perfect-foresight profit: twice a fixed daily schedule (30.9%), but level with simply repeating the average of the last seven days (61.4%). Solar forecast error was 539 MW, against 794 MW for NESO's published forecast and 723 MW after rescaling it by its own recent error; the wind model alone did not beat NESO's. Capture fell from 69.8% on validation, partly because the forecast price range within each day was too narrow in autumn 2026.</p>
+    <div class="project-card__tags">
+      <span class="project-card__tag">Energy</span>
+      <span class="project-card__tag">LightGBM</span>
+      <span class="project-card__tag">MILP</span>
+      <span class="project-card__tag">Streamlit</span>
+      <span class="project-card__tag">pytest / CI</span>
+    </div>
+    <div class="project-card__links">
+      <a href="https://github.com/ansingh16/gb-battery-dispatch" class="project-card__link"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card__header">
       <div class="project-card__icon"><i class="fas fa-wind"></i></div>
       <div class="project-card__category">Energy / Bayesian</div>
     </div>
